@@ -71,7 +71,7 @@ public:
     void enable_update_config_on_type_change(bool enable) { m_update_config_on_type_change_enabled = enable; }
 
     void translate(const Vec3d& displacement);
-    const Vec3d& get_target()  { 
+    const Vec3d& get_target()  {
         update_target();
         return m_target; }
     void set_target(const Vec3d& target);
@@ -123,7 +123,7 @@ public:
     // Calculates and applies the projection matrix tighting the frustrum z range around the given box.
     // If larger z span is needed, pass the desired values of near and far z (negative values are ignored)
     void apply_projection(const BoundingBoxf3& box, double near_z = -1.0, double far_z = -1.0);
-
+    void apply_projection(double fov, double aspectRatio, double near_z, double far_z);
     void apply_projection(double left, double right, double bottom, double top, double near_z, double far_z);
 
     void zoom_to_box(const BoundingBoxf3& box, double margin_factor = DefaultZoomToBoxMarginFactor);
